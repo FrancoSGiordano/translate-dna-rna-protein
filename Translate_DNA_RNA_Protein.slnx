@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Application/Application.csproj" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Web/Web.csproj" Id="d18e9ea6-9a89-4b32-ae7e-c968b2950b11" />
+</Solution>

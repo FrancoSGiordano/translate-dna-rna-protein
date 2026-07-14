@@ -1,0 +1,57 @@
+﻿using Domain.ValueObjects;
+using System.Collections.ObjectModel;
+using System.Text;
+
+namespace Domain.Services
+{
+    public class GeneticTranslator
+    {
+        private readonly IReadOnlyDictionary<string, string> _codonDictionary;
+
+        public GeneticTranslator()
+        {
+            var dictionary = new Dictionary<string, string>
+            {
+                {"UUU", "Phe"}, {"UUC", "Phe"}, {"UUA", "Leu"}, {"UUG", "Leu"},
+                {"CUU", "Leu"}, {"CUC", "Leu"}, {"CUA", "Leu"}, {"CUG", "Leu"},
+                {"AUU", "Ile"}, {"AUC", "Ile"}, {"AUA", "Ile"}, {"AUG", "Met (Start)"},
+                {"GUU", "Val"}, {"GUC", "Val"}, {"GUA", "Val"}, {"GUG", "Val"},
+                {"UCU", "Ser"}, {"UCC", "Ser"}, {"UCA", "Ser"}, {"UCG", "Ser"},
+                {"CCU", "Pro"}, {"CCC", "Pro"}, {"CCA", "Pro"}, {"CCG", "Pro"},
+                {"ACU", "Thr"}, {"ACC", "Thr"}, {"ACA", "Thr"}, {"ACG", "Thr"},
+                {"GCU", "Ala"}, {"GCC", "Ala"}, {"GCA", "Ala"}, {"GCG", "Ala"},
+                {"UAU", "Tyr"}, {"UAC", "Tyr"}, {"UAA", "STOP"}, {"UAG", "STOP"},
+                {"CAU", "His"}, {"CAC", "His"}, {"CAA", "Gln"}, {"CAG", "Gln"},
+                {"AAU", "Asn"}, {"AAC", "Asn"}, {"AAA", "Lys"}, {"AAG", "Lys"},
+                {"GAU", "Asp"}, {"GAC", "Asp"}, {"GAA", "Glu"}, {"GAG", "Glu"},
+                {"UGU", "Cys"}, {"UGC", "Cys"}, {"UGA", "STOP"}, {"UGG", "Trp"},
+                {"CGU", "Arg"}, {"CGC", "Arg"}, {"CGA", "Arg"}, {"CGG", "Arg"},
+                {"AGU", "Ser"}, {"AGC", "Ser"}, {"AGA", "Arg"}, {"AGG", "Arg"},
+                {"GGU", "Gly"}, {"GGC", "Gly"}, {"GGA", "Gly"}, {"GGG", "Gly"}
+            };
+
+            _codonDictionary = new ReadOnlyDictionary<string, string>(dictionary);
+        }
+
+        public string Translate(RnaSequence rna)
+        {
+            var proteinBuilder = new StringBuilder();
+            var sequence = rna.Value;
+
+            for (int i = 0; i <= sequence.Length - 3; i += 3)
+            {
+                var codon = sequence.Substring(i, 3);
+                if (_codonDictionary.TryGetValue(codon, out var aminoAcid))
+                {
+                    proteinBuilder.Append($"[{aminoAcid}] ");
+                    if (aminoAcid == "STOP")
+                    {
+                        break;
+                    }
+                }
+            }
+
+            return proteinBuilder.ToString().Trim();
+        }
+    }
+}

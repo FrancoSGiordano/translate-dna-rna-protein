@@ -1,0 +1,46 @@
+﻿@page
+@model API.Views.Dogma.IndexModel
+@{
+    ViewData["Title"] = "Traductor del Dogma Central";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <h2 class="mb-4">Traductor del Dogma Central 🧬</h2>
+    <p>Ingresa una secuencia de ADN para transcribirla a ARN y traducirla a Proteína.</p>
+
+    <form action="/Dogma/Index" method="post">
+        <div class="mb-3">
+            <textarea name="rawDnaSequence" class="form-control" rows="4"
+                      placeholder="Ej: ATGCGATACGCTTGA" style="text-transform: uppercase; font-size: 1.2rem;">@ViewBag.Input</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100">Traducir Secuencia</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger mt-4">
+            <strong>Error:</strong> @ViewBag.Error
+        </div>
+    }
+
+    @if (ViewBag.Rna != null)
+    {
+        <div class="mt-5">
+            <h3>Resultados:</h3>
+
+            <div class="card mb-3 bg-light">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Transcripción (ARN):</h5>
+                    <p class="card-text fs-4" style="color: #d6336c; font-family: monospace;">@ViewBag.Rna</p>
+                </div>
+            </div>
+
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Traducción (Proteína):</h5>
+                    <p class="card-text fs-4" style="color: #0056b3; font-family: monospace;">@ViewBag.Protein</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
